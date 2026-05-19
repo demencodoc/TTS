@@ -4,12 +4,10 @@ require_once 'UserRepository.php';
 
 $userRepo = new UserRepository(Database::getConnection());
 
-// 1. Lấy thông tin user hiện tại để đổ vào form
 if (isset($_GET['id'])) {
     $user = $userRepo->getUserById($_GET['id']);
 }
 
-// 2. Xử lý khi nhấn nút "Cập nhật"
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_update'])) {
     $id = $_POST['id'];
     $fullname = $_POST['fullname'];

@@ -4,21 +4,18 @@ require_once 'UserRepository.php';
 
 $userRepo = new UserRepository(Database::getConnection());
 
-// --- XỬ LÝ XÓA ---
 if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
     $userRepo->deleteUser($_GET['id']);
     header("Location: index.php");
     exit();
 }
 
-// --- XỬ LÝ THÊM ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_save'])) {
     $userRepo->createUser($_POST['fullname'], $_POST['email'], $_POST['password']);
     header("Location: index.php");
     exit();
 }
 
-// --- PHÂN TRANG ---
 $page = (int) ($_GET['page'] ?? 1);
 $perPage = 5; 
 $offset = ($page - 1) * $perPage;

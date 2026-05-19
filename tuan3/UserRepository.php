@@ -6,7 +6,6 @@ class UserRepository {
         $this->db = $dbConnection;
     }
 
-    // --- BÀI 1: MINI CRUD (Chỉ lấy người chưa xóa) ---
     public function getAllUsers() {
         $stmt = $this->db->prepare("SELECT * FROM users WHERE is_deleted = 0 ORDER BY id ASC");
         $stmt->execute();
@@ -14,7 +13,6 @@ class UserRepository {
     }
 
     public function getUserById($id) {
-        // Chỉ cho phép lấy thông tin nếu người đó chưa bị xóa mềm
         $stmt = $this->db->prepare("SELECT * FROM users WHERE id = ? AND is_deleted = 0");
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -23,24 +21,27 @@ class UserRepository {
     public function createUser($fullname, $email, $password) {
         $sql = "INSERT INTO users (fullname, email, password, is_deleted) VALUES (?, ?, ?, 0)";
         $stmt = $this->db->prepare($sql);
-        $hashed = password_hash($password, PASSWORD_DEFAULT);
-        return $stmt->execute([$fullname, $email, $hashed]);
+        $hashed = password_hash($password, PASSWORD_BCRYPT);
+        $stmt->execute([$fullname, $email, $hashed]);
+        $newID = $this->db->lastInsertId();
+        return $newID ? $newID : false; 
+        //return $stmt->rowCount() > 0;
     }
 
     public function updateUser($id, $fullname, $email) {
         $sql = "UPDATE users SET fullname = ?, email = ? WHERE id = ? AND is_deleted = 0";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([$fullname, $email, $id]);
+        $stmt->execute([$fullname, $email, $id]);
+        return $stmt->rowCount() > 0;
     }
 
-    // THAY ĐỔI QUAN TRỌNG: Chuyển từ DELETE sang UPDATE
     public function deleteUser($id) {
         $sql = "UPDATE users SET is_deleted = 1 WHERE id = ?";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([$id]);
+        $stmt->execute([$id]);
+        return $stmt->rowCount() > 0;
     }
 
-    // --- BÀI 2: PHÂN TRANG (Chỉ lấy người chưa xóa) ---
     public function findAll($limit, $offset) {
         $sql = "SELECT * FROM users WHERE is_deleted = 0 ORDER BY id ASC LIMIT :limit OFFSET :offset";
         $stmt = $this->db->prepare($sql);
@@ -51,7 +52,12 @@ class UserRepository {
     }
 
     public function count() {
-        // Chỉ đếm những người chưa xóa để phân trang chính xác
         return (int) $this->db->query("SELECT COUNT(*) FROM users WHERE is_deleted = 0")->fetchColumn();
     }
+
+    /*
+    $stmt->setFetchMode(PDO::FETCH_ASSOC);
+    $posts = $stmt->fetchAll();
+    echo $posts[0]['title'];
+    */
 }

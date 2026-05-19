@@ -2,7 +2,6 @@
 require_once 'data.php';
 require_once 'UserRepository.php';
 
-// Đúng theo code mẫu trong ảnh của bạn
 $page      = (int) ($_GET['page'] ?? 1);
 $perPage   = 10;
 $offset    = ($page - 1) * $perPage;
