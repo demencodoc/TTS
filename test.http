@@ -1,0 +1,176 @@
+### =====================================================
+### mini_cms API - test.http
+### Cách dùng (quan trọng):
+### 1) Chạy từng request theo thứ tự.
+### 2) Copy token trả về từ /api/auth/login hoặc /api/auth/register.
+### 3) Thay MANUAL các placeholder: USER_TOKEN, OTHER_USER_TOKEN, ADMIN_TOKEN, POST_ID, CATEGORY_ID.
+### Lưu ý: File này viết theo cú pháp HTTP client mặc định của VSCode (không dùng biến tự động).
+### =====================================================
+
+@baseUrl = http://127.0.0.1:8000
+
+### =====================================
+### AUTH - register user
+### POST /api/auth/register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "user_test",
+  "email": "user_test@example.com",
+  "password": "password123",
+  "password_confirmation": "password123",
+  "role": "user"
+}
+
+### =====================================
+### AUTH - login user
+### POST /api/auth/login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user_test@example.com",
+  "password": "password123"
+}
+
+### Sau khi login: lấy "token" để điền USER_TOKEN
+
+### =====================================
+### AUTH - me
+### GET /api/auth/me
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer USER_TOKEN
+
+### =====================================
+### AUTH - logout
+### POST /api/auth/logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer USER_TOKEN
+
+
+### =====================================
+### POSTS - index
+### GET /api/posts
+GET {{baseUrl}}/api/posts?page=1
+Authorization: Bearer USER_TOKEN
+
+### =====================================
+### POSTS - store
+### POST /api/posts
+POST {{baseUrl}}/api/posts
+Authorization: Bearer USER_TOKEN
+Content-Type: application/json
+
+{
+  "title": "My First Post",
+  "content": "Hello mini_cms",
+  "category_id": null,
+  "status": "published"
+}
+
+### Sau khi store: lấy id để điền POST_ID (trường hợp response có data)
+
+### =====================================
+### POSTS - show
+### GET /api/posts/{post}
+GET {{baseUrl}}/api/posts/POST_ID
+Authorization: Bearer USER_TOKEN
+
+### =====================================
+### POSTS - update (owner allowed)
+### PUT /api/posts/{post}
+PUT {{baseUrl}}/api/posts/POST_ID
+Authorization: Bearer USER_TOKEN
+Content-Type: application/json
+
+{
+  "title": "My First Post - Updated",
+  "content": "Updated content",
+  "status": "draft"
+}
+
+### =====================================
+### POSTS - update (not owner)
+### Kỳ vọng: 403 từ PostPolicy@update
+PUT {{baseUrl}}/api/posts/POST_ID
+Authorization: Bearer OTHER_USER_TOKEN
+Content-Type: application/json
+
+{
+  "title": "Should Fail",
+  "content": "Should Fail",
+  "status": "draft"
+}
+
+### =====================================
+### POSTS - delete (owner allowed)
+### DELETE /api/posts/{post}
+DELETE {{baseUrl}}/api/posts/POST_ID
+Authorization: Bearer USER_TOKEN
+
+
+### =====================================
+### CATEGORY - register admin
+### POST /api/auth/register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "admin_test",
+  "email": "admin_test@example.com",
+  "password": "password123",
+  "password_confirmation": "password123",
+  "role": "admin"
+}
+
+### =====================================
+### CATEGORY - login admin
+### POST /api/auth/login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin_test@example.com",
+  "password": "password123"
+}
+
+### Sau khi login admin: lấy token để điền ADMIN_TOKEN
+
+### =====================================
+### CATEGORIES - index (admin)
+GET {{baseUrl}}/api/categories
+Authorization: Bearer ADMIN_TOKEN
+
+### =====================================
+### CATEGORIES - store (admin)
+POST {{baseUrl}}/api/categories
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{
+  "name": "Tech"
+}
+
+### Sau khi store: lấy id để điền CATEGORY_ID
+
+### =====================================
+### CATEGORIES - update (admin)
+PUT {{baseUrl}}/api/categories/CATEGORY_ID
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{
+  "name": "Technology"
+}
+
+### =====================================
+### CATEGORIES - destroy (admin)
+DELETE {{baseUrl}}/api/categories/CATEGORY_ID
+Authorization: Bearer ADMIN_TOKEN
+
+### =====================================
+### CATEGORIES - unauthorized (non-admin)
+GET {{baseUrl}}/api/categories
+Authorization: Bearer USER_TOKEN
+

@@ -1,0 +1,194 @@
+/* Giao diện tổng thể hệ thống Admin */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1. KHU VỰC TRANG ĐĂNG NHẬP (LOGIN) */
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #3182ce;
+    outline: none;
+}
+
+/* 2. KHU VỰC TRANG QUẢN TRỊ (ADMIN DASHBOARD) */
+.admin-wrapper {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+/* Bảng dữ liệu quản trị */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table th {
+    background-color: #2d3748;
+    color: #fff;
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background-color: #f7fafc;
+}
+
+/* Hệ thống nút bấm hành động */
+.btn-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    background-color: #3182ce;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: background 0.15s;
+}
+
+.btn-admin:hover {
+    background-color: #2b6cb0;
+}
+
+.btn-danger {
+    background-color: #e53e3e;
+}
+
+.btn-danger:hover {
+    background-color: #c53030;
+}
+
+.btn-edit {
+    background-color: #dd6b20;
+}
+
+.btn-edit:hover {
+    background-color: #c05621;
+}
+
+.pagination nav,
+.pagination ul {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.pagination li {
+    display: inline-flex;
+}
+
+/* Shared page-btn class (used in admin & public pagination templates) */
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+    background: #fff;
+    color: #2d3748;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    box-sizing: border-box;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.page-btn:hover {
+    background: #ebf8ff;
+    border-color: #3182ce;
+    color: #2b6cb0;
+}
+
+.page-btn-active {
+    background: #3182ce;
+    color: #fff;
+    border-color: #3182ce;
+    pointer-events: none;
+}
+
+.page-btn-disabled {
+    background: #edf2f7;
+    color: #a0aec0;
+    border-color: #e2e8f0;
+    pointer-events: none;
+}
+
+.page-btn-dots {
+    background: #fff;
+    color: #a0aec0;
+    pointer-events: none;
+}
